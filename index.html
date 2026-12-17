@@ -4,16 +4,26 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Quantum Haul USA provides professional truck dispatching and carrier support across the United States.">
-<title>Quantum Haul USA | Truck Dispatching</title>
+
+<title>Quantum Haul USA | Professional Truck Dispatch Services</title>
+<meta name="description" content="Quantum Haul USA provides professional truck dispatch support for owner-operators and small fleets across the United States.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
 :root {
   --navy: #101D35;
+  --navy-dark: #091426;
   --blue: #2878F0;
-  --light: #F4F7FC;
+  --blue-light: #EAF2FF;
   --silver: #B8C2D0;
-  --text: #536176;
+  --white: #FFFFFF;
+  --background: #F5F7FA;
+  --text: #59677B;
+  --border: #E4E9F0;
+  --shadow: 0 15px 45px rgba(16,29,53,.09);
 }
 
 * {
@@ -24,298 +34,457 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 100px;
 }
 
 body {
-  font-family: Arial, sans-serif;
+  font-family: "DM Sans", sans-serif;
   color: var(--navy);
   line-height: 1.65;
+  background: white;
 }
 
 a {
   text-decoration: none;
+  color: inherit;
+}
+
+button {
+  font: inherit;
+}
+
+.container {
+  width: min(1160px, 88%);
+  margin: auto;
+}
+
+.section {
+  padding: 95px 0;
+}
+
+.section-label {
+  display: inline-block;
+  color: var(--blue);
+  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+.section-heading {
+  max-width: 700px;
+  margin: 0 auto 48px;
+  text-align: center;
+}
+
+.section-heading h2 {
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(30px, 4vw, 43px);
+  line-height: 1.2;
+  letter-spacing: -1.4px;
+  margin-bottom: 15px;
+}
+
+.section-heading p {
+  color: var(--text);
+  font-size: 16px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  background: var(--blue);
+  color: white;
+  padding: 14px 23px;
+  border-radius: 5px;
+  font-size: 14px;
+  font-weight: 800;
+  transition: .25s;
+  border: 1px solid var(--blue);
+}
+
+.btn:hover {
+  background: #155CC8;
+  border-color: #155CC8;
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  background: transparent;
+  color: white;
+  border-color: rgba(255,255,255,.55);
+}
+
+.btn-outline:hover {
+  background: white;
+  color: var(--navy);
+  border-color: white;
+}
+
+.btn-dark {
+  background: var(--navy);
+  border-color: var(--navy);
+}
+
+.btn-dark:hover {
+  background: #203B65;
+  border-color: #203B65;
 }
 
 /* TOP BAR */
+
 .topbar {
-  background: #0B1528;
-  color: #DCE5F2;
-  padding: 9px 7%;
+  background: var(--navy-dark);
+  color: #D6E0EE;
+  font-size: 12px;
+  padding: 9px 0;
+}
+
+.topbar-content {
   display: flex;
   justify-content: space-between;
+  align-items: center;
+  gap: 15px;
   flex-wrap: wrap;
-  gap: 8px;
-  font-size: 12px;
+}
+
+.topbar strong {
+  color: white;
 }
 
 /* HEADER */
-header {
-  background: white;
-  padding: 12px 7%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 20px;
+
+.header {
   position: sticky;
   top: 0;
-  z-index: 10;
-  box-shadow: 0 3px 15px #101d3510;
+  z-index: 1000;
+  background: rgba(255,255,255,.97);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 3px 18px rgba(16,29,53,.07);
+}
+
+.nav-container {
+  min-height: 86px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
 }
 
 .logo img {
-  display: block;
-  width: 245px;
-  max-height: 75px;
+  width: 230px;
+  max-height: 72px;
   object-fit: contain;
+  display: block;
 }
 
-nav {
+.nav-links {
   display: flex;
   align-items: center;
-  gap: 22px;
+  gap: 24px;
 }
 
-nav a {
+.nav-links a {
+  font-size: 13px;
+  font-weight: 700;
   color: var(--navy);
-  font-size: 14px;
-  font-weight: bold;
-}
-
-nav a:hover {
-  color: var(--blue);
-}
-
-/* BUTTONS */
-.button {
-  display: inline-block;
-  background: var(--blue);
-  color: white;
-  padding: 13px 23px;
-  border-radius: 5px;
-  font-weight: bold;
   transition: .2s;
 }
 
-.button:hover {
-  background: #155CC8;
+.nav-links a:hover {
+  color: var(--blue);
 }
 
-.button-outline {
+.nav-links .nav-cta {
   color: white;
-  border: 1px solid var(--silver);
-  padding: 12px 22px;
+  background: var(--blue);
+  padding: 12px 18px;
   border-radius: 5px;
 }
 
-.button-outline:hover {
-  background: white;
+.menu-toggle {
+  display: none;
+  background: none;
+  border: 0;
   color: var(--navy);
+  font-size: 27px;
+  cursor: pointer;
 }
 
 /* HERO */
+
 .hero {
+  position: relative;
+  overflow: hidden;
+  min-height: 620px;
+  display: flex;
+  align-items: center;
+  color: white;
   background:
-    linear-gradient(90deg, #0b172df0, #101d35d9),
-    url("https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=1800&q=85");
+    linear-gradient(90deg, rgba(7,18,35,.97) 0%, rgba(10,28,54,.88) 47%, rgba(10,28,54,.40) 100%),
+    url("https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=2000&q=90");
   background-size: cover;
   background-position: center;
-  color: white;
-  padding: 125px 8%;
 }
 
 .hero-content {
-  max-width: 760px;
+  position: relative;
+  z-index: 2;
+  max-width: 750px;
+  padding: 100px 0 115px;
 }
 
-.eyebrow,
-.blue-label {
-  color: #79ACFF;
-  font-size: 12px;
-  font-weight: bold;
-  letter-spacing: 2px;
+.hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #A9CAFF;
   text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 12px;
+  font-weight: 800;
+  margin-bottom: 20px;
+}
+
+.hero-kicker::before {
+  content: "";
+  width: 30px;
+  height: 2px;
+  background: var(--blue);
 }
 
 .hero h1 {
-  font-size: clamp(42px, 6vw, 68px);
-  line-height: 1.12;
-  margin: 18px 0;
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(43px, 6vw, 69px);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -2.5px;
+  margin-bottom: 24px;
 }
 
 .hero h1 span {
-  color: #62A0FF;
+  color: #6CA7FF;
 }
 
-.hero p {
-  max-width: 620px;
-  color: #D7E1F0;
-  font-size: 18px;
-  margin-bottom: 25px;
+.hero-description {
+  max-width: 650px;
+  color: #D5DFED;
+  font-size: 17px;
+  line-height: 1.8;
+  margin-bottom: 30px;
 }
 
-.hero-links {
+.hero-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 15px;
+  gap: 14px;
 }
 
-.trust {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 25px;
+.hero-note {
   margin-top: 30px;
-  color: #E3EAF5;
+  color: #D8E2EF;
   font-size: 13px;
 }
 
-/* MOVING TRUCK SECTION */
-.truck-motion {
-  background: #101D35;
-  height: 150px;
+.hero-note span {
+  margin-right: 20px;
+}
+
+.hero-note b {
+  color: #6CA7FF;
+  margin-right: 5px;
+}
+
+/* MOVING TRUCK */
+
+.road-scene {
+  height: 120px;
+  background: linear-gradient(180deg, #142744, #0B172B);
   position: relative;
   overflow: hidden;
-  display: flex;
-  align-items: center;
 }
 
-.truck-motion::before {
-  content: "";
+.road-line {
   position: absolute;
-  bottom: 28px;
+  bottom: 18px;
   width: 100%;
-  height: 3px;
-  background: #64748b;
+  border-bottom: 3px dashed #8FA0B9;
+  opacity: .65;
 }
 
-.truck-motion::after {
-  content: "";
+.road-edge {
   position: absolute;
-  bottom: 16px;
-  left: 0;
+  bottom: 9px;
   width: 100%;
-  border-bottom: 2px dashed #B8C2D0;
+  height: 2px;
+  background: #64748B;
 }
 
-.moving-truck {
+.animated-truck {
+  width: 175px;
   position: absolute;
-  bottom: 30px;
-  left: -180px;
-  width: 150px;
+  left: -200px;
+  bottom: 23px;
   z-index: 2;
-  animation: driveAcross 12s linear infinite;
+  animation: truckDrive 15s linear infinite;
 }
 
-.moving-truck svg {
+.animated-truck svg {
   width: 100%;
   display: block;
 }
 
-@keyframes driveAcross {
-  from {
-    left: -180px;
-  }
-  to {
-    left: calc(100% + 180px);
-  }
+@keyframes truckDrive {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(100vw + 400px)); }
+}
+
+.road-caption {
+  position: absolute;
+  right: 6%;
+  top: 32px;
+  color: #D7E2F1;
+  font-size: 11px;
+  letter-spacing: 3px;
+  font-weight: 800;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .moving-truck {
+  .animated-truck {
     animation: none;
     left: 40%;
   }
 }
 
-/* GENERAL SECTIONS */
-section {
-  padding: 85px 8%;
+/* STATISTICS */
+
+.stats {
+  background: white;
+  border-bottom: 1px solid var(--border);
 }
 
-.section-heading {
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.stat {
   text-align: center;
-  max-width: 680px;
-  margin: 0 auto 42px;
+  padding: 30px 15px;
+  border-right: 1px solid var(--border);
 }
 
-.section-heading h2 {
-  font-size: clamp(28px, 4vw, 39px);
-  line-height: 1.2;
-  margin: 12px 0;
+.stat:last-child {
+  border-right: none;
 }
 
-.section-heading p {
-  color: var(--text);
-}
-
-.blue-label {
+.stat h3 {
+  font-family: "Manrope", sans-serif;
+  font-size: 31px;
+  font-weight: 800;
   color: var(--blue);
+  line-height: 1.2;
+}
+
+.stat p {
+  color: var(--text);
+  font-size: 13px;
+  margin-top: 6px;
+  font-weight: 600;
 }
 
 /* SERVICES */
-.services,
-.faq {
-  background: var(--light);
+
+.services {
+  background: var(--background);
 }
 
-.cards {
+.service-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 22px;
 }
 
-.card {
+.service-card {
   background: white;
-  padding: 30px;
+  border: 1px solid var(--border);
   border-radius: 8px;
-  border: 1px solid #E7ECF3;
-  transition: .2s;
+  padding: 29px;
+  transition: .25s;
 }
 
-.card:hover {
+.service-card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 12px 30px #101d3512;
+  box-shadow: var(--shadow);
+  border-color: #B8D2FA;
 }
 
-.card-icon {
-  width: 46px;
-  height: 46px;
-  background: #EAF2FF;
-  color: var(--blue);
+.service-icon {
+  width: 49px;
+  height: 49px;
   border-radius: 8px;
+  background: var(--blue-light);
+  color: var(--blue);
   display: grid;
   place-items: center;
-  font-size: 22px;
-  margin-bottom: 18px;
+  font-size: 23px;
+  font-weight: 800;
+  margin-bottom: 20px;
 }
 
-.card h3 {
+.service-card h3 {
+  font-family: "Manrope", sans-serif;
+  font-size: 18px;
   margin-bottom: 10px;
 }
 
-.card p {
+.service-card p {
   color: var(--text);
   font-size: 14px;
 }
 
 /* ABOUT */
+
 .about-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 55px;
   align-items: center;
+  gap: 65px;
 }
 
-.about-grid img {
+.about-image {
+  position: relative;
+}
+
+.about-image img {
   width: 100%;
-  height: 400px;
+  height: 440px;
   object-fit: cover;
   border-radius: 9px;
+  display: block;
+}
+
+.image-tag {
+  position: absolute;
+  bottom: 22px;
+  left: 22px;
+  background: var(--blue);
+  color: white;
+  padding: 13px 18px;
+  font-size: 12px;
+  font-weight: 800;
+  border-radius: 4px;
 }
 
 .about-copy h2 {
-  font-size: 36px;
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(30px, 4vw, 42px);
   line-height: 1.2;
-  margin: 12px 0 20px;
+  letter-spacing: -1px;
+  margin-bottom: 20px;
 }
 
 .about-copy p {
@@ -323,189 +492,524 @@ section {
   margin-bottom: 15px;
 }
 
-.checks {
+.check-list {
   list-style: none;
-  margin: 20px 0;
+  margin: 22px 0 27px;
 }
 
-.checks li {
-  margin: 10px 0;
-  font-weight: bold;
+.check-list li {
+  font-weight: 700;
+  margin: 12px 0;
+  font-size: 14px;
 }
 
-.checks li::before {
+.check-list li::before {
   content: "✓";
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  background: var(--blue-light);
   color: var(--blue);
-  margin-right: 12px;
+  border-radius: 50%;
+  margin-right: 11px;
 }
 
-/* PROCESS */
-.process {
+/* EQUIPMENT */
+
+.equipment {
+  background: var(--background);
+}
+
+.equipment-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.equipment-card {
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  transition: .25s;
+}
+
+.equipment-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow);
+}
+
+.equipment-card img {
+  width: 100%;
+  height: 205px;
+  object-fit: cover;
+  display: block;
+}
+
+.equipment-content {
+  padding: 22px;
+}
+
+.equipment-content h3 {
+  font-family: "Manrope", sans-serif;
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+
+.equipment-content p {
+  color: var(--text);
+  font-size: 13px;
+}
+
+.equipment-link {
+  display: inline-block;
+  margin-top: 15px;
+  color: var(--blue);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+/* WHY CHOOSE US */
+
+.why {
   background: var(--navy);
   color: white;
 }
 
-.process .section-heading p {
-  color: #C2CDDC;
+.why .section-heading p {
+  color: #C5D0DF;
 }
 
-.steps {
+.why-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 25px;
+  gap: 28px;
 }
 
-.step {
-  border: 1px solid #42516B;
-  border-radius: 8px;
+.why-card {
+  padding: 26px;
+  border: 1px solid #354866;
+  border-radius: 7px;
+  background: rgba(255,255,255,.025);
+}
+
+.why-number {
+  color: #6CA7FF;
+  font-family: "Manrope", sans-serif;
+  font-size: 31px;
+  font-weight: 800;
+  margin-bottom: 14px;
+}
+
+.why-card h3 {
+  font-family: "Manrope", sans-serif;
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.why-card p {
+  color: #C5D0DF;
+  font-size: 14px;
+}
+
+/* PROCESS */
+
+.process-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.process-card {
   padding: 30px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
 }
 
-.step-number {
-  font-size: 34px;
-  font-weight: bold;
-  color: #62A0FF;
+.process-number {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--blue-light);
+  color: var(--blue);
+  font-size: 18px;
+  font-weight: 800;
+  margin-bottom: 18px;
 }
 
-.step p {
-  color: #C2CDDC;
-  margin-top: 10px;
+.process-card h3 {
+  font-size: 18px;
+  margin-bottom: 10px;
 }
 
-/* FAQ */
-.faq-list {
-  max-width: 800px;
+.process-card p {
+  color: var(--text);
+  font-size: 14px;
+}
+
+/* PRICING */
+
+.pricing {
+  background: var(--background);
+}
+
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+  max-width: 850px;
   margin: auto;
 }
 
-details {
+.price-card {
   background: white;
-  border: 1px solid #E5EAF1;
-  border-radius: 6px;
-  padding: 20px;
-  margin-bottom: 12px;
-}
-
-summary {
-  font-weight: bold;
-  cursor: pointer;
-}
-
-details p {
-  color: var(--text);
-  margin-top: 12px;
-}
-
-/* CONTACT */
-.contact {
-  background: linear-gradient(120deg, #101D35, #203D69);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 34px;
   text-align: center;
+}
+
+.price-card.featured {
+  border: 2px solid var(--blue);
+  box-shadow: var(--shadow);
+}
+
+.price-card h3 {
+  font-family: "Manrope", sans-serif;
+  font-size: 19px;
+  margin-bottom: 18px;
+}
+
+.price {
+  font-family: "Manrope", sans-serif;
+  color: var(--blue);
+  font-size: 52px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.price small {
+  font-size: 16px;
+}
+
+.price-card p {
+  color: var(--text);
+  font-size: 14px;
+  margin: 14px 0 22px;
+}
+
+.price-features {
+  list-style: none;
+  text-align: left;
+  margin: 20px 0 25px;
+}
+
+.price-features li {
+  margin: 11px 0;
+  font-size: 13px;
+  color: var(--text);
+}
+
+.price-features li::before {
+  content: "✓";
+  color: var(--blue);
+  font-weight: 800;
+  margin-right: 10px;
+}
+
+.pricing-note {
+  max-width: 700px;
+  margin: 30px auto 0;
+  text-align: center;
+  color: var(--text);
+  font-size: 13px;
+}
+
+/* FAQ */
+
+.faq {
+  background: white;
+}
+
+.faq-list {
+  max-width: 850px;
+  margin: auto;
+}
+
+.faq-list details {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 19px 22px;
+  margin-bottom: 12px;
+  background: white;
+}
+
+.faq-list summary {
+  font-weight: 800;
+  cursor: pointer;
+  list-style: none;
+  position: relative;
+  padding-right: 25px;
+}
+
+.faq-list summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-list summary::after {
+  content: "+";
+  position: absolute;
+  right: 0;
+  color: var(--blue);
+  font-size: 21px;
+  top: -4px;
+}
+
+.faq-list details[open] summary::after {
+  content: "−";
+}
+
+.faq-list details p {
+  color: var(--text);
+  font-size: 14px;
+  margin-top: 13px;
+}
+
+/* CONTACT CTA */
+
+.contact {
+  background:
+    linear-gradient(90deg, rgba(8,20,39,.96), rgba(16,42,78,.88)),
+    url("https://images.unsplash.com/photo-1501700493788-fa1a4fc9fe62?auto=format&fit=crop&w=1800&q=85");
+  background-size: cover;
+  background-position: center;
   color: white;
+  text-align: center;
+}
+
+.contact .container {
+  max-width: 780px;
 }
 
 .contact h2 {
-  font-size: 38px;
-  margin-bottom: 15px;
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(32px, 5vw, 48px);
+  line-height: 1.2;
+  margin-bottom: 16px;
 }
 
 .contact p {
-  color: #D6E0EF;
-  margin-bottom: 25px;
+  color: #D4DEEB;
+  margin-bottom: 26px;
 }
 
 /* FOOTER */
-footer {
-  background: #0B1528;
+
+.footer {
+  background: #081426;
   color: white;
-  padding: 45px 8% 20px;
+  padding: 65px 0 22px;
 }
 
 .footer-grid {
   display: grid;
   grid-template-columns: 2fr 1fr 1fr;
-  gap: 40px;
-  margin-bottom: 35px;
+  gap: 45px;
+  margin-bottom: 45px;
 }
 
-footer p,
-footer a {
-  color: #B8C2D0;
-  font-size: 14px;
+.footer-logo {
+  width: 215px;
+  max-height: 75px;
+  object-fit: contain;
+  margin-bottom: 17px;
 }
 
-footer h3 {
-  margin-bottom: 15px;
+.footer p {
+  color: #AEBBCD;
+  font-size: 13px;
+  max-width: 370px;
 }
 
-footer a {
+.footer h3 {
+  font-size: 15px;
+  margin-bottom: 18px;
+}
+
+.footer a {
   display: block;
-  margin: 8px 0;
+  color: #AEBBCD;
+  font-size: 13px;
+  margin: 10px 0;
 }
 
-footer a:hover {
+.footer a:hover {
   color: white;
 }
 
 .footer-bottom {
-  border-top: 1px solid #33415A;
+  border-top: 1px solid #26364D;
   padding-top: 20px;
-  text-align: center;
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+  color: #9EADBF;
   font-size: 12px;
-  color: #B8C2D0;
 }
 
-/* TABLET */
-@media (max-width: 850px) {
-  header {
-    flex-direction: column;
+/* RESPONSIVE */
+
+@media (max-width: 950px) {
+  .nav-links {
+    gap: 13px;
   }
 
-  nav {
-    flex-wrap: wrap;
+  .nav-links a {
+    font-size: 12px;
+  }
+
+  .logo img {
+    width: 190px;
+  }
+
+  .about-grid {
+    gap: 35px;
+  }
+}
+
+@media (max-width: 760px) {
+  .topbar-content {
     justify-content: center;
-    gap: 15px;
+    text-align: center;
   }
 
-  .cards {
+  .nav-container {
+    min-height: 75px;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 75px;
+    left: 0;
+    right: 0;
+    background: white;
+    padding: 20px 6%;
+    box-shadow: 0 10px 20px rgba(0,0,0,.08);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .nav-links a {
+    padding: 12px 0;
+    font-size: 14px;
+  }
+
+  .nav-links .nav-cta {
+    text-align: center;
+    margin-top: 8px;
+  }
+
+  .hero {
+    min-height: 570px;
+    background-position: 62% center;
+  }
+
+  .hero-content {
+    padding: 80px 0;
+  }
+
+  .service-grid,
+  .equipment-grid,
+  .why-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 
   .about-grid {
     grid-template-columns: 1fr;
   }
+
+  .about-image img {
+    height: 350px;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
 }
 
-/* MOBILE */
-@media (max-width: 550px) {
-  .topbar {
-    justify-content: center;
-    text-align: center;
+@media (max-width: 540px) {
+  .container {
+    width: 90%;
   }
 
-  .logo img {
-    width: 200px;
+  .section {
+    padding: 70px 0;
   }
 
-  .cards,
-  .steps,
+  .hero {
+    min-height: 560px;
+  }
+
+  .hero h1 {
+    font-size: 43px;
+    letter-spacing: -1.5px;
+  }
+
+  .hero-description {
+    font-size: 15px;
+  }
+
+  .hero-note span {
+    display: block;
+    margin: 7px 0;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stat {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .stat:last-child {
+    border-bottom: none;
+  }
+
+  .service-grid,
+  .equipment-grid,
+  .why-grid,
+  .process-grid,
+  .pricing-grid,
   .footer-grid {
     grid-template-columns: 1fr;
   }
 
-  section {
-    padding: 65px 6%;
+  .road-caption {
+    display: none;
   }
 
-  .hero {
-    padding: 85px 6%;
+  .footer-bottom {
+    flex-direction: column;
   }
 
-  .hero h1 {
-    font-size: 42px;
-  }
-
-  .truck-motion {
-    height: 120px;
+  .btn {
+    padding: 13px 17px;
   }
 }
 </style>
@@ -515,266 +1019,659 @@ footer a:hover {
 
 <!-- TOP BAR -->
 <div class="topbar">
-  <span>QUANTUM HAUL USA | Truck Dispatch Services</span>
-  <span>Serving Carriers Across the United States</span>
+  <div class="container topbar-content">
+    <span>Professional Truck Dispatch Services Across the USA</span>
+    <span><strong>QUANTUM HAUL USA</strong> &nbsp;|&nbsp; Precision in Every Move.</span>
+  </div>
 </div>
 
-<!-- HEADER -->
-<header>
-  <a class="logo" href="#home">
-    <img src="quantum-logo.png" alt="Quantum Haul USA Logo">
-  </a>
+<!-- NAVIGATION -->
+<header class="header">
+  <div class="container nav-container">
 
-  <nav>
-    <a href="#home">Home</a>
-    <a href="#services">Services</a>
-    <a href="#about">About</a>
-    <a href="#process">How It Works</a>
-    <a href="#faq">FAQ</a>
-    <a class="button" href="#contact">Get Started</a>
-  </nav>
+    <a href="#home" class="logo">
+      <img src="quantum-logo.png" alt="Quantum Haul USA Logo">
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu">☰</button>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#equipment">Equipment</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQs</a>
+      <a href="#contact" class="nav-cta">Start Dispatch</a>
+    </nav>
+
+  </div>
 </header>
 
 <main>
 
 <!-- HERO -->
-<div class="hero" id="home">
-  <div class="hero-content">
-    <div class="eyebrow">Professional Truck Dispatch Support</div>
+<section class="hero" id="home">
+  <div class="container">
+    <div class="hero-content">
 
-    <h1>
-      We Find the Loads.<br>
-      <span>You Drive.</span>
-    </h1>
+      <div class="hero-kicker">Keep America Moving</div>
 
-    <p>
-      Dispatch support for owner-operators and small fleets.
-      We help source freight, communicate with brokers,
-      negotiate rates and coordinate your loads.
-    </p>
+      <h1>
+        Professional Truck<br>
+        Dispatch Services<br>
+        <span>Built Around You.</span>
+      </h1>
 
-    <div class="hero-links">
-      <a class="button" href="#contact">Work With Us</a>
-      <a class="button-outline" href="#services">Explore Services</a>
-    </div>
+      <p class="hero-description">
+        We help owner-operators and small fleets find freight,
+        communicate with brokers, negotiate rates and coordinate
+        loads. You stay in control while we support your operation.
+      </p>
 
-    <div class="trust">
-      <span>✓ Carrier-focused service</span>
-      <span>✓ Your load approval</span>
-      <span>✓ Nationwide freight search</span>
+      <div class="hero-actions">
+        <a href="#contact" class="btn">Start Truck Dispatch →</a>
+        <a href="#services" class="btn btn-outline">Explore Our Services</a>
+      </div>
+
+      <div class="hero-note">
+        <span><b>✓</b> No upfront setup fee</span>
+        <span><b>✓</b> You approve every load</span>
+        <span><b>✓</b> No long-term contract</span>
+      </div>
+
     </div>
   </div>
-</div>
+</section>
 
-<!-- ANIMATED TRUCK -->
-<div class="truck-motion">
-  <div class="moving-truck">
-    <svg viewBox="0 0 180 90" xmlns="http://www.w3.org/2000/svg">
-      <rect x="5" y="20" width="105" height="48" rx="5" fill="#FFFFFF"/>
-      <rect x="110" y="35" width="45" height="33" rx="4" fill="#2878F0"/>
-      <path d="M118 35 L130 17 H145 L155 35 Z" fill="#2878F0"/>
-      <rect x="127" y="22" width="15" height="12" fill="#B8D9FF"/>
-      <rect x="14" y="29" width="85" height="5" fill="#2878F0"/>
-      <circle cx="35" cy="70" r="12" fill="#101D35" stroke="#B8C2D0" stroke-width="4"/>
-      <circle cx="132" cy="70" r="12" fill="#101D35" stroke="#B8C2D0" stroke-width="4"/>
-      <circle cx="35" cy="70" r="4" fill="#FFFFFF"/>
-      <circle cx="132" cy="70" r="4" fill="#FFFFFF"/>
+<!-- MOVING TRUCK ROAD -->
+<div class="road-scene">
+
+  <div class="animated-truck">
+    <svg viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg">
+      <rect x="5" y="20" width="115" height="53" rx="5" fill="#FFFFFF"/>
+      <rect x="15" y="29" width="93" height="5" fill="#2878F0"/>
+      <text x="60" y="53" text-anchor="middle" font-size="10" font-weight="bold" fill="#101D35">QUANTUM</text>
+      <text x="60" y="64" text-anchor="middle" font-size="7" fill="#2878F0">HAUL USA</text>
+      <path d="M120 38 L139 18 H165 L190 48 V73 H120 Z" fill="#2878F0"/>
+      <path d="M143 23 H161 L178 44 H127 Z" fill="#B8D9FF"/>
+      <rect x="126" y="48" width="62" height="25" fill="#2878F0"/>
+      <circle cx="43" cy="76" r="14" fill="#091426" stroke="#B8C2D0" stroke-width="4"/>
+      <circle cx="43" cy="76" r="5" fill="#FFFFFF"/>
+      <circle cx="157" cy="76" r="14" fill="#091426" stroke="#B8C2D0" stroke-width="4"/>
+      <circle cx="157" cy="76" r="5" fill="#FFFFFF"/>
     </svg>
   </div>
+
+  <div class="road-line"></div>
+  <div class="road-edge"></div>
+  <div class="road-caption">PRECISION IN EVERY MOVE</div>
+
 </div>
 
-<!-- SERVICES -->
-<section class="services" id="services">
-  <div class="section-heading">
-    <div class="blue-label">What We Do</div>
-    <h2>Dispatch Support Built Around Your Business</h2>
-    <p>Practical operational support to help carriers manage their freight business.</p>
+<!-- STATISTICS -->
+<section class="stats">
+  <div class="container stats-grid">
+
+    <div class="stat">
+      <h3>5%</h3>
+      <p>Dispatch Fee on Line-Haul Revenue</p>
+    </div>
+
+    <div class="stat">
+      <h3>100%</h3>
+      <p>Carrier Approval on Every Load</p>
+    </div>
+
+    <div class="stat">
+      <h3>$0</h3>
+      <p>Upfront Setup Fee</p>
+    </div>
+
   </div>
+</section>
 
-  <div class="cards">
-    <div class="card">
-      <div class="card-icon">↗</div>
-      <h3>Load Sourcing</h3>
-      <p>Search for freight based on equipment, preferred lanes and operating requirements.</p>
+<!-- SERVICES -->
+<section class="section services" id="services">
+  <div class="container">
+
+    <div class="section-heading">
+      <span class="section-label">Full-Service Dispatch</span>
+      <h2>What Does Truck Dispatching Include?</h2>
+      <p>
+        Practical dispatch support designed to reduce your administrative
+        workload and help you manage your trucking operation.
+      </p>
     </div>
 
-    <div class="card">
-      <div class="card-icon">$</div>
-      <h3>Rate Negotiation</h3>
-      <p>Communicate with brokers and negotiate load rates for your consideration.</p>
-    </div>
+    <div class="service-grid">
 
-    <div class="card">
-      <div class="card-icon">▤</div>
-      <h3>Load Coordination</h3>
-      <p>Coordinate pickup and delivery information, schedules and load updates.</p>
-    </div>
+      <article class="service-card">
+        <div class="service-icon">↗</div>
+        <h3>Freight Load Sourcing</h3>
+        <p>
+          We search available freight based on your truck type,
+          preferred lanes and operating requirements.
+        </p>
+      </article>
 
-    <div class="card">
-      <div class="card-icon">▣</div>
-      <h3>Documentation Support</h3>
-      <p>Assist with rate confirmations, carrier packets and load-related paperwork.</p>
-    </div>
+      <article class="service-card">
+        <div class="service-icon">$</div>
+        <h3>Rate Negotiation</h3>
+        <p>
+          We communicate with brokers and negotiate rates
+          for your review and approval.
+        </p>
+      </article>
 
-    <div class="card">
-      <div class="card-icon">◎</div>
-      <h3>Broker Communication</h3>
-      <p>Support communication with brokers throughout the load process.</p>
-    </div>
+      <article class="service-card">
+        <div class="service-icon">⌖</div>
+        <h3>Route Coordination</h3>
+        <p>
+          We help organize pickup and delivery information,
+          routes and load schedules.
+        </p>
+      </article>
 
-    <div class="card">
-      <div class="card-icon">◷</div>
-      <h3>Dispatch Assistance</h3>
-      <p>Organized dispatch support to help keep your operation moving.</p>
+      <article class="service-card">
+        <div class="service-icon">▤</div>
+        <h3>Load Documentation</h3>
+        <p>
+          We assist with rate confirmations, broker setup packets,
+          bills of lading and delivery paperwork.
+        </p>
+      </article>
+
+      <article class="service-card">
+        <div class="service-icon">☎</div>
+        <h3>Broker Communication</h3>
+        <p>
+          We handle load-related communication with brokers
+          and help keep information organized.
+        </p>
+      </article>
+
+      <article class="service-card">
+        <div class="service-icon">◷</div>
+        <h3>Ongoing Dispatch Support</h3>
+        <p>
+          We assist with load updates and coordination
+          throughout the transportation process.
+        </p>
+      </article>
+
     </div>
   </div>
 </section>
 
 <!-- ABOUT -->
-<section id="about">
-  <div class="about-grid">
-    <img
-      src="https://images.unsplash.com/photo-1494412519320-aa613dfb7738?auto=format&fit=crop&w=1000&q=85"
-      alt="Freight transportation"
-    >
+<section class="section" id="about">
+  <div class="container about-grid">
+
+    <div class="about-image">
+      <img
+        src="https://images.unsplash.com/photo-1494412519320-aa613dfb7738?auto=format&fit=crop&w=1100&q=85"
+        alt="Freight and logistics transportation"
+      >
+      <div class="image-tag">Your Dispatch. Your Decisions.</div>
+    </div>
 
     <div class="about-copy">
-      <div class="blue-label">Why Quantum Haul USA</div>
+      <span class="section-label">About Quantum Haul USA</span>
 
       <h2>Your Dispatch Partner. Your Business. Your Decisions.</h2>
 
       <p>
         Quantum Haul USA is an independent truck dispatch service
-        focused on supporting owner-operators and small fleets.
+        focused on supporting owner-operators and small trucking fleets
+        across the United States.
       </p>
 
       <p>
-        Our goal is to simplify dispatch through organized freight
-        searches, clear communication and carrier-focused support.
+        We understand that every carrier has different equipment,
+        preferred lanes and business priorities. Our approach is built
+        around your operating preferences.
       </p>
 
-      <ul class="checks">
-        <li>You decide which loads to accept</li>
-        <li>Freight searches around your preferences</li>
-        <li>Clear communication and coordination</li>
-        <li>Transparent service arrangements</li>
+      <ul class="check-list">
+        <li>Carrier-focused dispatch support</li>
+        <li>Freight searches based on your preferences</li>
+        <li>Broker communication and rate negotiation</li>
+        <li>Clear and organized load coordination</li>
+        <li>You retain control of load acceptance</li>
       </ul>
 
-      <a class="button" href="#contact">Contact Our Team</a>
+      <a href="#contact" class="btn btn-dark">Work With Us →</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- EQUIPMENT -->
+<section class="section equipment" id="equipment">
+  <div class="container">
+
+    <div class="section-heading">
+      <span class="section-label">Equipment Types</span>
+      <h2>Dispatch Support for Different Truck Types</h2>
+      <p>
+        Tell us about your equipment and preferred operating lanes
+        so we can discuss suitable dispatch support.
+      </p>
+    </div>
+
+    <div class="equipment-grid">
+
+      <article class="equipment-card">
+        <img
+          src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=900&q=85"
+          alt="Box truck transportation"
+        >
+        <div class="equipment-content">
+          <h3>Box Truck</h3>
+          <p>Dispatch support for box truck operators seeking suitable freight opportunities.</p>
+          <a href="#contact" class="equipment-link">Discuss Your Truck →</a>
+        </div>
+      </article>
+
+      <article class="equipment-card">
+        <img
+          src="https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=900&q=85"
+          alt="Reefer and freight truck"
+        >
+        <div class="equipment-content">
+          <h3>Reefer</h3>
+          <p>Freight search and coordination support for temperature-controlled transportation.</p>
+          <a href="#contact" class="equipment-link">Discuss Your Truck →</a>
+        </div>
+      </article>
+
+      <article class="equipment-card">
+        <img
+          src="https://images.unsplash.com/photo-1566933293069-b55c7f326dd4?auto=format&fit=crop&w=900&q=85"
+          alt="Dry van semi truck"
+        >
+        <div class="equipment-content">
+          <h3>Dry Van</h3>
+          <p>Load sourcing and broker communication for dry van carriers.</p>
+          <a href="#contact" class="equipment-link">Discuss Your Truck →</a>
+        </div>
+      </article>
+
+      <article class="equipment-card">
+        <img
+          src="https://images.unsplash.com/photo-1586191582151-f73872dfd183?auto=format&fit=crop&w=900&q=85"
+          alt="Flatbed truck"
+        >
+        <div class="equipment-content">
+          <h3>Flatbed</h3>
+          <p>Dispatch discussions for open-deck equipment and suitable freight.</p>
+          <a href="#contact" class="equipment-link">Discuss Your Truck →</a>
+        </div>
+      </article>
+
+      <article class="equipment-card">
+        <img
+          src="https://images.unsplash.com/photo-1570125909232-eb263c188f7e?auto=format&fit=crop&w=900&q=85"
+          alt="Hotshot truck"
+        >
+        <div class="equipment-content">
+          <h3>Hotshot</h3>
+          <p>Load search and coordination support for hotshot operators.</p>
+          <a href="#contact" class="equipment-link">Discuss Your Truck →</a>
+        </div>
+      </article>
+
+      <article class="equipment-card">
+        <img
+          src="https://images.unsplash.com/photo-1501700493788-fa1a4fc9fe62?auto=format&fit=crop&w=900&q=85"
+          alt="Commercial freight truck"
+        >
+        <div class="equipment-content">
+          <h3>Power Only</h3>
+          <p>Dispatch support for power-only carriers and their operating preferences.</p>
+          <a href="#contact" class="equipment-link">Discuss Your Truck →</a>
+        </div>
+      </article>
+
     </div>
   </div>
 </section>
 
-<!-- PROCESS -->
-<section class="process" id="process">
-  <div class="section-heading">
-    <div class="blue-label">Simple Process</div>
-    <h2>Start in Three Steps</h2>
-    <p>A straightforward process to begin working with our dispatch service.</p>
+<!-- WHY CHOOSE US -->
+<section class="section why">
+  <div class="container">
+
+    <div class="section-heading">
+      <span class="section-label">Our Difference</span>
+      <h2>Why Work With Quantum Haul USA?</h2>
+      <p>
+        A dispatch relationship should be clear, organized
+        and centered on the carrier's business.
+      </p>
+    </div>
+
+    <div class="why-grid">
+
+      <article class="why-card">
+        <div class="why-number">01</div>
+        <h3>Personalized Dispatch</h3>
+        <p>
+          We take your equipment, preferred lanes and schedule
+          into account when searching for loads.
+        </p>
+      </article>
+
+      <article class="why-card">
+        <div class="why-number">02</div>
+        <h3>Carrier Control</h3>
+        <p>
+          You review the load details and decide whether
+          to accept or reject each opportunity.
+        </p>
+      </article>
+
+      <article class="why-card">
+        <div class="why-number">03</div>
+        <h3>Rate Negotiation</h3>
+        <p>
+          We communicate with brokers to negotiate rates
+          for your consideration.
+        </p>
+      </article>
+
+      <article class="why-card">
+        <div class="why-number">04</div>
+        <h3>Organized Paperwork</h3>
+        <p>
+          We help organize rate confirmations and other
+          load-related documentation.
+        </p>
+      </article>
+
+      <article class="why-card">
+        <div class="why-number">05</div>
+        <h3>Transparent Pricing</h3>
+        <p>
+          Our dispatch fee is discussed clearly before
+          the service relationship begins.
+        </p>
+      </article>
+
+      <article class="why-card">
+        <div class="why-number">06</div>
+        <h3>Ongoing Communication</h3>
+        <p>
+          We provide clear communication during load
+          coordination and dispatch activities.
+        </p>
+      </article>
+
+    </div>
   </div>
+</section>
 
-  <div class="steps">
-    <div class="step">
-      <div class="step-number">01</div>
-      <h3>Tell Us About Your Truck</h3>
-      <p>Share your equipment type, operating areas and dispatch requirements.</p>
+<!-- HOW IT WORKS -->
+<section class="section" id="process">
+  <div class="container">
+
+    <div class="section-heading">
+      <span class="section-label">Getting Started</span>
+      <h2>How We Work With Carriers</h2>
+      <p>A simple process to begin your dispatch relationship.</p>
     </div>
 
-    <div class="step">
-      <div class="step-number">02</div>
-      <h3>Review Load Options</h3>
-      <p>We search for suitable freight and present load details for your approval.</p>
+    <div class="process-grid">
+
+      <article class="process-card">
+        <div class="process-number">01</div>
+        <h3>Tell Us About Your Operation</h3>
+        <p>
+          Share your truck type, operating authority,
+          preferred lanes and dispatch requirements.
+        </p>
+      </article>
+
+      <article class="process-card">
+        <div class="process-number">02</div>
+        <h3>Review Available Loads</h3>
+        <p>
+          We search for suitable freight and present
+          load details for your approval.
+        </p>
+      </article>
+
+      <article class="process-card">
+        <div class="process-number">03</div>
+        <h3>Dispatch and Coordinate</h3>
+        <p>
+          After you approve a load, we assist with
+          broker communication and load coordination.
+        </p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="section pricing" id="pricing">
+  <div class="container">
+
+    <div class="section-heading">
+      <span class="section-label">Transparent Pricing</span>
+      <h2>Simple Dispatch Pricing</h2>
+      <p>
+        A straightforward dispatch arrangement with no upfront setup fee.
+      </p>
     </div>
 
-    <div class="step">
-      <div class="step-number">03</div>
-      <h3>Move Your Freight</h3>
-      <p>Once you approve a load, we assist with dispatch coordination and communication.</p>
+    <div class="pricing-grid">
+
+      <article class="price-card featured">
+        <h3>Standard Dispatch Service</h3>
+        <div class="price">5<small>%</small></div>
+        <p>Of the line-haul revenue per completed load, as agreed in your service agreement.</p>
+
+        <ul class="price-features">
+          <li>Freight load sourcing</li>
+          <li>Broker communication</li>
+          <li>Rate negotiation assistance</li>
+          <li>Load coordination</li>
+          <li>Documentation assistance</li>
+          <li>Carrier approval on every load</li>
+          <li>No upfront setup fee</li>
+        </ul>
+
+        <a href="#contact" class="btn">Get Started →</a>
+      </article>
+
+      <article class="price-card">
+        <h3>Fleet Dispatch Support</h3>
+        <div class="price">Custom</div>
+        <p>Dispatch arrangements for carriers operating multiple trucks.</p>
+
+        <ul class="price-features">
+          <li>Fleet requirements discussion</li>
+          <li>Equipment-specific load searches</li>
+          <li>Dispatch coordination</li>
+          <li>Broker communication</li>
+          <li>Service arrangement based on fleet needs</li>
+          <li>Clear pricing before service begins</li>
+        </ul>
+
+        <a href="#contact" class="btn btn-dark">Request a Discussion →</a>
+      </article>
+
     </div>
+
+    <p class="pricing-note">
+      Dispatch fees and service terms are confirmed in writing before work begins.
+      The carrier retains control of load acceptance and transportation operations.
+    </p>
+
   </div>
 </section>
 
 <!-- FAQ -->
-<section class="faq" id="faq">
-  <div class="section-heading">
-    <div class="blue-label">Questions & Answers</div>
-    <h2>Frequently Asked Questions</h2>
-  </div>
+<section class="section faq" id="faq">
+  <div class="container">
 
-  <div class="faq-list">
-    <details>
-      <summary>What does a truck dispatcher do?</summary>
-      <p>A dispatcher helps carriers find freight, communicate with brokers, negotiate rates and coordinate load details.</p>
-    </details>
+    <div class="section-heading">
+      <span class="section-label">Frequently Asked Questions</span>
+      <h2>Questions About Truck Dispatching</h2>
+      <p>Important information about working with a dispatch service.</p>
+    </div>
 
-    <details>
-      <summary>Do I decide which loads to accept?</summary>
-      <p>Yes. The carrier retains control of load acceptance and operating decisions.</p>
-    </details>
+    <div class="faq-list">
 
-    <details>
-      <summary>What equipment types do you support?</summary>
-      <p>Contact us with your equipment type and operating requirements to confirm service availability.</p>
-    </details>
+      <details>
+        <summary>What does a truck dispatcher do?</summary>
+        <p>
+          A truck dispatcher assists carriers with freight searches,
+          broker communication, rate negotiation, load coordination
+          and related paperwork.
+        </p>
+      </details>
 
-    <details>
-      <summary>How much do dispatch services cost?</summary>
-      <p>Pricing is discussed and agreed upon before service begins.</p>
-    </details>
+      <details>
+        <summary>Do I approve every load before it is booked?</summary>
+        <p>
+          Yes. You review the load details and retain the decision
+          to accept or reject each load.
+        </p>
+      </details>
 
-    <details>
-      <summary>Do you work with owner-operators and small fleets?</summary>
-      <p>Yes. Our service is designed for independent carriers and small fleet operations.</p>
-    </details>
+      <details>
+        <summary>How much does Quantum Haul USA charge?</summary>
+        <p>
+          Our standard dispatch fee is 5% of line-haul revenue,
+          subject to the written service agreement.
+        </p>
+      </details>
+
+      <details>
+        <summary>Do you charge an upfront setup fee?</summary>
+        <p>
+          No upfront setup fee is charged under our standard
+          dispatch arrangement.
+        </p>
+      </details>
+
+      <details>
+        <summary>What equipment types do you support?</summary>
+        <p>
+          We discuss box trucks, reefer, dry van, flatbed,
+          hotshot and power-only equipment. Service availability
+          is confirmed based on your specific requirements.
+        </p>
+      </details>
+
+      <details>
+        <summary>Do you work with owner-operators and small fleets?</summary>
+        <p>
+          Yes. Our service is designed for independent owner-operators
+          and small fleet businesses.
+        </p>
+      </details>
+
+      <details>
+        <summary>How do I get started?</summary>
+        <p>
+          Contact us with your equipment type, operating authority
+          status and preferred lanes. We can then discuss the
+          dispatch arrangement and onboarding requirements.
+        </p>
+      </details>
+
+    </div>
   </div>
 </section>
 
 <!-- CONTACT -->
-<section class="contact" id="contact">
-  <div class="blue-label">Let's Get Moving</div>
+<section class="section contact" id="contact">
+  <div class="container">
 
-  <h2>Ready for Dispatch Support?</h2>
+    <span class="section-label" style="color:#8DBBFF;">Let's Get Moving</span>
 
-  <p>Tell us about your truck and your preferred lanes.</p>
+    <h2>Ready to Keep Your Truck Moving?</h2>
 
-  <a
-    class="button"
-    href="mailto:quantumhualusa@gamil.com?subject=Carrier%20Dispatch%20Inquiry"
-  >
-    Contact Quantum Haul USA
-  </a>
+    <p>
+      Let Quantum Haul USA support your dispatch operations
+      while you focus on running your trucking business.
+    </p>
+
+    <a
+      class="btn"
+      href="mailto:quantumhualusa@gamil.com?subject=Quantum%20Haul%20USA%20Dispatch%20Inquiry"
+    >
+      Start Your Dispatch Inquiry →
+    </a>
+
+  </div>
 </section>
 
 </main>
 
 <!-- FOOTER -->
-<footer>
-  <div class="footer-grid">
-    <div>
-      <h3>QUANTUM HAUL USA</h3>
-      <p>Professional truck dispatch support for owner-operators and small fleets.</p>
-      <p style="margin-top:12px;">Precision in Every Move.</p>
+<footer class="footer">
+  <div class="container">
+
+    <div class="footer-grid">
+
+      <div>
+        <img src="quantum-logo.png" alt="Quantum Haul USA" class="footer-logo">
+
+        <p>
+          Professional truck dispatch support for owner-operators
+          and small fleets across the United States.
+          <br><br>
+          Precision in Every Move.
+        </p>
+      </div>
+
+      <div>
+        <h3>Quick Links</h3>
+        <a href="#home">Home</a>
+        <a href="#about">About Us</a>
+        <a href="#services">Dispatch Services</a>
+        <a href="#equipment">Equipment Types</a>
+        <a href="#pricing">Pricing</a>
+      </div>
+
+      <div>
+        <h3>Get in Touch</h3>
+        <a href="mailto:quantumhualusa@gamil.com">Email Our Team</a>
+        <a href="#contact">Carrier Inquiries</a>
+        <a href="#faq">Frequently Asked Questions</a>
+      </div>
+
     </div>
 
-    <div>
-      <h3>Quick Links</h3>
-      <a href="#home">Home</a>
-      <a href="#services">Services</a>
-      <a href="#about">About Us</a>
-      <a href="#faq">FAQs</a>
+    <div class="footer-bottom">
+      <span>© 2026 Quantum Haul USA. All rights reserved.</span>
+      <span>Precision in Every Move.</span>
     </div>
 
-    <div>
-      <h3>Contact</h3>
-      <a href="mailto:quantumhualusa@gamil.com">Email Our Team</a>
-      <a href="#contact">Carrier Inquiries</a>
-    </div>
-  </div>
-
-  <div class="footer-bottom">
-    © 2026 Quantum Haul USA. All rights reserved.
   </div>
 </footer>
+
+<script>
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+
+menuToggle.addEventListener("click", function () {
+  navLinks.classList.toggle("open");
+  menuToggle.textContent = navLinks.classList.contains("open") ? "×" : "☰";
+});
+
+document.querySelectorAll("#navLinks a").forEach(function(link) {
+  link.addEventListener("click", function() {
+    navLinks.classList.remove("open");
+    menuToggle.textContent = "☰";
+  });
+});
+</script>
 
 </body>
 </html>
