@@ -177,19 +177,6 @@ img {
   box-shadow: 0 8px 22px rgba(200, 29, 37, 0.30);
 }
 
-.btn-outline-navy {
-  background: transparent;
-  border-color: var(--navy);
-  color: var(--navy);
-}
-
-.btn-outline-navy:hover {
-  background: var(--navy);
-  border-color: var(--navy);
-  color: var(--white);
-  box-shadow: none;
-}
-
 .btn-outline-white {
   background: transparent;
   border-color: rgba(255, 255, 255, 0.55);
@@ -212,7 +199,7 @@ img {
   left: 0;
   width: 100%;
   z-index: 1000;
-  background: rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.94);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid rgba(11, 31, 58, 0.06);
   transition: background 0.25s ease, box-shadow 0.25s ease;
@@ -290,81 +277,97 @@ img {
 }
 
 /* =========================
-   HERO (USA Truck on Left, Text on Right)
+   HERO (Truck Flipped to Left, Text on Right)
 ========================= */
 .hero {
   position: relative;
-  min-height: 780px;
+  min-height: 760px;
   display: flex;
   align-items: center;
   padding-top: 82px;
-  background-image:
-    linear-gradient(
-      90deg,
-      rgba(11, 31, 58, 0.22) 0%,
-      rgba(11, 31, 58, 0.45) 30%,
-      rgba(11, 31, 58, 0.88) 52%,
-      #0B1F3A 78%,
-      #0B1F3A 100%
-    ),
-    url("https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=1920&q=85"),
-    url("usa-hero-truck.jpg");
+  overflow: hidden;
+  background: var(--navy);
+}
+
+/* Flips ONLY the background photo so the truck moves to the LEFT */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("usa-hero-truck.jpg");
   background-size: cover;
-  background-position: left center;
-  background-repeat: no-repeat;
+  background-position: right center;
+  transform: scaleX(-1);
+  z-index: 0;
+}
+
+/* Dark navy fade on the RIGHT side for sharp white text */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    270deg,
+    rgba(11, 31, 58, 0.96) 0%,
+    rgba(11, 31, 58, 0.88) 42%,
+    rgba(11, 31, 58, 0.35) 62%,
+    rgba(11, 31, 58, 0.05) 100%
+  );
+  z-index: 1;
 }
 
 .hero-content {
+  position: relative;
+  z-index: 2;
   width: min(1200px, 92%);
   margin: 0 auto;
-  padding: 80px 0;
+  padding: 70px 0 80px;
 }
 
 .hero-copy {
   max-width: 620px;
-  margin-left: auto; /* Pushes content to the right side */
-  color: var(--white);
+  margin-left: auto; /* Keeps text on the right */
 }
 
 .hero-badge {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 7px 15px;
-  background: rgba(30, 106, 225, 0.22);
-  border: 1px solid rgba(143, 192, 255, 0.35);
-  color: #8FC0FF;
+  padding: 7px 14px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: var(--white);
   border-radius: 999px;
   font-size: 13px;
   font-weight: 700;
-  margin-bottom: 22px;
+  margin-bottom: 20px;
 }
 
 .hero-badge-dot {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--red);
+  background: #FF4D55;
 }
 
 .hero h1 {
   font-family: "Manrope", sans-serif;
   color: var(--white);
-  font-size: clamp(36px, 5vw, 62px);
-  line-height: 1.1;
+  font-size: clamp(38px, 5.2vw, 66px);
+  line-height: 1.06;
   font-weight: 800;
-  letter-spacing: -1.6px;
+  letter-spacing: -1.8px;
   margin-bottom: 18px;
 }
 
 .hero h1 .accent {
-  color: #5596FF;
+  color: #5DA0FF;
 }
 
 .hero-subtitle {
   font-family: "Manrope", sans-serif;
-  color: #C2D1E5;
-  font-size: clamp(18px, 2vw, 22px);
+  color: #E3ECF8;
+  font-size: clamp(18px, 2vw, 23px);
   font-weight: 700;
   line-height: 1.35;
   margin-bottom: 18px;
@@ -375,15 +378,15 @@ img {
   height: 4px;
   background: var(--red);
   border-radius: 4px;
-  margin-bottom: 22px;
+  margin-bottom: 20px;
 }
 
 .hero-description {
   max-width: 520px;
-  color: #D2DFEE;
+  color: #C7D6EA;
   font-size: 17px;
   line-height: 1.6;
-  margin-bottom: 32px;
+  margin-bottom: 30px;
 }
 
 .hero-actions {
@@ -394,8 +397,8 @@ img {
 }
 
 .hero-email {
-  color: #A4B6CE;
-  margin-top: 20px;
+  color: #C7D6EA;
+  margin-top: 18px;
   font-size: 14px;
 }
 
@@ -1214,16 +1217,14 @@ img {
   }
   .hero {
     min-height: 660px;
-    background-position: left center;
-    background-image:
-      linear-gradient(
-        180deg,
-        rgba(11, 31, 58, 0.45) 0%,
-        rgba(11, 31, 58, 0.82) 40%,
-        #0B1F3A 100%
-      ),
-      url("https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=1400&q=80"),
-      url("usa-hero-truck.jpg");
+  }
+  .hero::after {
+    background: linear-gradient(
+      180deg,
+      rgba(11, 31, 58, 0.55) 0%,
+      rgba(11, 31, 58, 0.85) 55%,
+      rgba(11, 31, 58, 0.96) 100%
+    );
   }
   .hero-copy {
     margin-left: 0;
@@ -1630,4 +1631,399 @@ img {
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
         </div>
         <h3>Flexible Scheduling</h3>
-        <p>We adapt to your preferred regions, working days
+        <p>We adapt to your preferred regions, working days, and availability.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- =========================
+     HOW IT WORKS
+========================= -->
+<section class="section" id="process">
+  <div class="container">
+    <div class="section-heading">
+      <span class="eyebrow">How It Works</span>
+      <h2>Getting Started Is Simple</h2>
+      <p>Four straightforward steps to put our dispatch desk to work for your truck.</p>
+    </div>
+
+    <div class="process-grid">
+      <article class="process-card">
+        <div class="process-number">01</div>
+        <h3>Contact Us</h3>
+        <p>Send your inquiry with your truck type, MC/DOT authority, and contact info.</p>
+      </article>
+
+      <article class="process-card">
+        <div class="process-number">02</div>
+        <h3>Share Preferences</h3>
+        <p>Tell us your preferred lanes, minimum rate expectations, and schedule.</p>
+      </article>
+
+      <article class="process-card">
+        <div class="process-number">03</div>
+        <h3>Approve Loads</h3>
+        <p>We source and negotiate freight options and present them for your yes or no.</p>
+      </article>
+
+      <article class="process-card">
+        <div class="process-number">04</div>
+        <h3>Hit the Road</h3>
+        <p>Once approved, we handle broker coordination, confirmations, and updates.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- =========================
+     PRICING
+========================= -->
+<section class="section pricing-section" id="pricing">
+  <div class="container">
+    <div class="section-heading">
+      <span class="eyebrow">Our Pricing</span>
+      <h2>Simple and Transparent Pricing</h2>
+      <p>No retainers, no hidden fees—we only earn when your truck is moving.</p>
+    </div>
+
+    <div class="pricing-card">
+      <span class="pricing-badge">Most Popular</span>
+      <h3>Standard Dispatch Service</h3>
+      <p>For owner-operators and small fleets</p>
+
+      <div class="pricing-number">
+        5%
+        <span>of gross line-haul revenue</span>
+      </div>
+
+      <p>Calculated strictly from the agreed line-haul revenue of dispatched loads.</p>
+
+      <ul>
+        <li>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          No upfront setup fee
+        </li>
+        <li>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          No forced dispatch
+        </li>
+        <li>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          Load searching & booking
+        </li>
+        <li>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          Broker rate negotiation
+        </li>
+        <li>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          Rate con & paperwork support
+        </li>
+        <li>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          Dedicated broker communication
+        </li>
+      </ul>
+
+      <a href="#contact" class="btn btn-red" style="width:100%;">Get Started Today →</a>
+    </div>
+  </div>
+</section>
+
+<!-- =========================
+     FAQ
+========================= -->
+<section class="section" id="faq">
+  <div class="container">
+    <div class="section-heading">
+      <span class="eyebrow">FAQ</span>
+      <h2>Questions About Our Dispatch Services</h2>
+      <p>Clear answers about working with Quantum Haul USA.</p>
+    </div>
+
+    <div class="faq-list">
+      <div class="faq-item active">
+        <button class="faq-question" aria-expanded="true">
+          <span>What does a truck dispatcher do?</span>
+          <span class="faq-toggle-icon">−</span>
+        </button>
+        <div class="faq-answer">
+          A truck dispatcher assists carriers with finding freight, communicating with brokers, negotiating rates, coordinating pickup/delivery schedules, and managing dispatch-related paperwork.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false">
+          <span>Which truck types do you support?</span>
+          <span class="faq-toggle-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          We support Dry Van, Reefer, Box Truck, Flatbed, Hotshot, and Power Only equipment across the United States.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false">
+          <span>Is there any forced dispatch?</span>
+          <span class="faq-toggle-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          No. You have the final say on every load before it is booked. We work around your preferred lanes, rates, and schedule.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false">
+          <span>What do I need to get started?</span>
+          <span class="faq-toggle-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          To get started, reach out through the form below or email us with your equipment type, active MC/DOT authority information, and preferred operating lanes.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================
+     CTA BANNER
+========================= -->
+<section class="cta-section">
+  <div class="container">
+    <span class="eyebrow">Ready to Roll?</span>
+    <h2>Let’s Keep Your Truck Loaded and Moving</h2>
+    <p>Partner with a dispatch team focused on clear communication, strong rates, and keeping your wheels turning.</p>
+    <div class="cta-actions">
+      <a href="#contact" class="btn btn-red">Send Your Inquiry</a>
+      <a href="mailto:quantumhaulusa@gmail.com" class="btn btn-outline-white">Email Us Directly</a>
+    </div>
+  </div>
+</section>
+
+<!-- =========================
+     CONTACT
+========================= -->
+<section class="section" id="contact">
+  <div class="container contact-grid">
+    <div class="contact-info">
+      <span class="eyebrow">Contact Us</span>
+      <h2>Get in Touch With Our Dispatch Team</h2>
+      <p>Tell us about your truck and preferred lanes. We’ll follow up quickly to discuss how we can support your operation.</p>
+
+      <div class="contact-detail">
+        <div class="service-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </div>
+        <div>
+          <strong>Email</strong>
+          <a href="mailto:quantumhaulusa@gmail.com">quantumhaulusa@gmail.com</a>
+        </div>
+      </div>
+
+      <div class="contact-detail">
+        <div class="service-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <div>
+          <strong>Service Area</strong>
+          <span>United States (Nationwide Dispatch)</span>
+        </div>
+      </div>
+
+      <div class="contact-detail">
+        <div class="service-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <div>
+          <strong>Dispatch Pricing</strong>
+          <span>5% flat rate • No setup fee • No forced dispatch</span>
+        </div>
+      </div>
+    </div>
+
+    <form class="contact-form" id="contactForm" action="https://formspree.io/f/xjyrerla" method="POST">
+      <h3>Request Dispatch Info</h3>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="name">Full Name *</label>
+          <input type="text" id="name" name="name" placeholder="John Doe" required>
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone Number *</label>
+          <input type="tel" id="phone" name="phone" placeholder="(555) 123-4567" required>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="email">Email Address *</label>
+          <input type="email" id="email" name="email" placeholder="you@company.com" required>
+        </div>
+        <div class="form-group">
+          <label for="equipmentType">Truck Type *</label>
+          <select id="equipmentType" name="equipmentType" required>
+            <option value="">Select equipment...</option>
+            <option value="Dry Van">Dry Van</option>
+            <option value="Reefer">Reefer</option>
+            <option value="Box Truck">Box Truck</option>
+            <option value="Flatbed">Flatbed</option>
+            <option value="Hotshot">Hotshot</option>
+            <option value="Power Only">Power Only</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="mcNumber">MC / DOT Number (Optional)</label>
+        <input type="text" id="mcNumber" name="mcNumber" placeholder="e.g. MC-123456">
+      </div>
+
+      <div class="form-group">
+        <label for="message">Preferred Lanes & Details *</label>
+        <textarea id="message" name="message" placeholder="Tell us about your preferred operating lanes, home base, and when you're ready to start..." required></textarea>
+      </div>
+
+      <button type="submit" class="btn btn-red" id="submitBtn">Send Dispatch Inquiry</button>
+      <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+      <p class="form-note">We typically respond within one business day.</p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<!-- =========================
+     FOOTER
+========================= -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a href="#home" class="footer-logo-wrap" aria-label="Quantum Haul USA Home">
+          <img src="quantum-logo.png" alt="Quantum Haul USA Logo">
+        </a>
+        <p>Independent truck dispatch services for owner-operators and small fleets operating across the United States. 5% flat rate with no forced dispatch.</p>
+      </div>
+
+      <div>
+        <h4>Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#services">Our Services</a></li>
+          <li><a href="#equipment">Truck Types</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Contact</h4>
+        <ul class="footer-links">
+          <li><a href="mailto:quantumhaulusa@gmail.com">quantumhaulusa@gmail.com</a></li>
+          <li>United States (Nationwide)</li>
+          <li><a href="#contact">Send an Inquiry →</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> Quantum Haul USA. All rights reserved.</span>
+      <span>Professional Truck Dispatch Services</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Dynamic Year
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  // Sticky Header Shadow
+  const header = document.getElementById("header");
+  window.addEventListener("scroll", () => {
+    header.classList.toggle("scrolled", window.scrollY > 20);
+  });
+
+  // Mobile Navigation
+  const menuToggle = document.getElementById("menuToggle");
+  const navLinks = document.getElementById("navLinks");
+
+  menuToggle.addEventListener("click", () => {
+    const isOpen = navLinks.classList.toggle("open");
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
+  });
+
+  navLinks.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", () => {
+      navLinks.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+    });
+  });
+
+  // FAQ Accordion
+  document.querySelectorAll(".faq-question").forEach(button => {
+    button.addEventListener("click", () => {
+      const item = button.closest(".faq-item");
+      const isActive = item.classList.contains("active");
+
+      document.querySelectorAll(".faq-item").forEach(other => {
+        other.classList.remove("active");
+        other.querySelector(".faq-question").setAttribute("aria-expanded", "false");
+        other.querySelector(".faq-toggle-icon").textContent = "+";
+      });
+
+      if (!isActive) {
+        item.classList.add("active");
+        button.setAttribute("aria-expanded", "true");
+        button.querySelector(".faq-toggle-icon").textContent = "−";
+      }
+    });
+  });
+
+  // Contact Form (Formspree AJAX submission)
+  const contactForm = document.getElementById("contactForm");
+  const formStatus = document.getElementById("formStatus");
+  const submitBtn = document.getElementById("submitBtn");
+
+  contactForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Sending...";
+    formStatus.className = "form-status";
+    formStatus.style.display = "none";
+
+    try {
+      const response = await fetch(contactForm.action, {
+        method: contactForm.method,
+        body: new FormData(contactForm),
+        headers: { "Accept": "application/json" }
+      });
+
+      if (response.ok) {
+        formStatus.className = "form-status success";
+        formStatus.style.display = "block";
+        formStatus.textContent = "Thank you! Your dispatch inquiry has been sent. We'll follow up shortly.";
+        contactForm.reset();
+      } else {
+        const data = await response.json();
+        formStatus.className = "form-status error";
+        formStatus.style.display = "block";
+        formStatus.textContent = data.errors
+          ? data.errors.map(err => err.message).join(", ")
+          : "Something went wrong. Please email quantumhaulusa@gmail.com directly.";
+      }
+    } catch (error) {
+      formStatus.className = "form-status error";
+      formStatus.style.display = "block";
+      formStatus.textContent = "Network error. Please email quantumhaulusa@gmail.com directly.";
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Send Dispatch Inquiry";
+    }
+  });
+</script>
+
+</body>
+</html>
